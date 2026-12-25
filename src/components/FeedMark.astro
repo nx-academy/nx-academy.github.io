@@ -15,9 +15,6 @@ interface Props {
 
 const { since } = Astro.props;
 
-/* L'article est à écrire ; le lien est ici, et nulle part ailleurs. */
-const ARTICLE = "/articles/pourquoi-le-feed-a-change";
-
 const month = since.toLocaleDateString("fr-FR", {
   month: "long",
   year: "numeric",
@@ -25,7 +22,5 @@ const month = since.toLocaleDateString("fr-FR", {
 ---
 
 <p class="mark">
-  Jusqu'en {month}, les brèves n'avaient pas de lecture — <a href={ARTICLE}
-    >pourquoi j'ai changé</a
-  >
+  Jusqu'en {month}, les brèves n'avaient pas de lecture.
 </p>
