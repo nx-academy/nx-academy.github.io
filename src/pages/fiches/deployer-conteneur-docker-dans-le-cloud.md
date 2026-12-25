@@ -81,7 +81,7 @@ On arrive au moment que cette série prépare depuis le début. Vous savez
 même
 [le faire automatiquement depuis GitHub Actions](/fiches/deployer-image-docker-github-actions/).
 
-Et dans [la fiche précédente](/drafts/iaas-paas-saas), on a vu qu'un service
+Et dans [la fiche précédente](/fiches/iaas-paas-saas), on a vu qu'un service
 managé de conteneurs occupait une place bien à lui : vous livrez une image, le
 fournisseur s'occupe de la machine qui la fait tourner.
 
@@ -330,18 +330,18 @@ elle va bien**.
 Cette fiche ferme la boucle ouverte il y a plusieurs mois avec Docker. Elle
 reste volontairement sans fournisseur, alors la suivante déroule exactement ces
 six étapes en ligne de commande,
-[chez Scaleway](/drafts/deployer-conteneur-docker-sur-scaleway). De quoi voir à
+[chez Scaleway](/fiches/deployer-conteneur-docker-sur-scaleway). De quoi voir à
 quoi ressemble chacune une fois qu'elle porte un nom.
 
 Après quoi on quittera la technique pour les deux questions qu'on se pose juste
 avant de signer :
-[est-ce que le cloud coûte vraiment moins cher](/drafts/le-cloud-est-il-vraiment-moins-cher)
+[est-ce que le cloud coûte vraiment moins cher](/articles/le-cloud-est-il-vraiment-moins-cher)
 et [ce que veut dire « souverain »](/drafts/cloud-souverain). Restez dans le
 coin 😉.
 
 D'ici là, je vous invite :
 
-- [à relire la fiche sur IaaS, PaaS et SaaS](/drafts/iaas-paas-saas) pour situer
+- [à relire la fiche sur IaaS, PaaS et SaaS](/fiches/iaas-paas-saas) pour situer
   ce service managé dans la pile ;
 - [à (re)commencer le cours sur les GitHub Actions](/cours/ci-cd-github-actions/)
   si la partie construction de l'image est encore manuelle chez vous.

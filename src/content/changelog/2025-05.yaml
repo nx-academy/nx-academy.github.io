@@ -52,7 +52,7 @@ tasks:
       Mise à jour du <a href="https://github.com/nx-academy/nx-ai/pull/2">système de RAG</a> sur les quiz des fiches techniques.
   - kind: done
     content: |-
-      Ajout de la fiche technique <a href="fiches/bien-utiliser-volumes-docker">sur les volumes Docker</a>.
+      Ajout de la fiche technique <a href="/fiches/bien-utiliser-volumes-docker">sur les volumes Docker</a>.
   - kind: in-progress
     content: |-
       Ajout des premiers effets sonores (pour l'instant, <a href="/quiz">sur le quiz</a>).

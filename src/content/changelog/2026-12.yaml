@@ -1,0 +1,7 @@
+month: Décembre
+year: 2026
+order: 12
+tasks:
+  - kind: fix
+    content: |-
+      Grand ménage dans les liens : une quinzaine de liens morts réparés dans les fiches, un article et le changelog.

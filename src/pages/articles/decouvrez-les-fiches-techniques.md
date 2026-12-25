@@ -53,7 +53,7 @@ parfois un peu trop théorique.
 Alors, qu'est-ce qu'une fiche technique ? Pour faire simple, une fiche technique
 est en rapport avec une notion unique. Là où un cours regroupe de nombreuses
 notions, la fiche technique se concentre sur l'essentiel. Par exemple,
-[la propriété CSS Box Sizing](/fiches/comprendre-la-propriete-css-box-sizing).
+[la fonction CSS Clamp](/fiches/comprendre-la-fonction-css-clamp).
 
 Elle se veut rapide à écrire et à lire. L'idée n'est pas de passer des semaines
 à écrire une fiche technique comme c'était le cas avec les cours. Cela dit, elle
@@ -122,10 +122,9 @@ consulter sur cette page.
 
 Je vous invite à lire les fiches :
 
-- [le this en JavaScript](/fiches/comprendre-la-propriete-css-box-sizing),
-  rédigé par [Lionel](https://github.com/Escanor1986) ;
-- [la méthode CSS Clamp de moi-même](/fiches/comprendre-la-propriete-css-box-sizing)
-  ;
+- [le this en JavaScript](/fiches/comprendre-le-mot-clef-this), rédigé par
+  [Lionel](https://github.com/Escanor1986) ;
+- [la méthode CSS Clamp de moi-même](/fiches/comprendre-la-fonction-css-clamp) ;
 
 N'hésitez surtout pas à nous faire un retour via GitHub -
 [ce lien](https://github.com/nx-academy/nx-academy.github.io/issues/new) vous

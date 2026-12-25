@@ -339,7 +339,7 @@ En attendant d'y voir plus clair sur votre propre cas, je vous invite :
 
 - [à relire la fiche sur Docker Swarm](/fiches/decouvrir-docker-swarm) si vous
   voulez tester l'orchestration en conditions réelles ;
-- [à découvrir Podman](/drafts/difference-docker-podman), qui fait le pont entre
+- [à découvrir Podman](/fiches/difference-docker-podman), qui fait le pont entre
   les conteneurs locaux et les pods de Kubernetes ;
 - [à (re)commencer le cours sur Docker et Docker Compose](/cours/docker-et-docker-compose/)
   si ce n'est pas déjà fait.
