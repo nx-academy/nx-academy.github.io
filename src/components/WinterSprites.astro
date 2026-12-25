@@ -1,0 +1,85 @@
+---
+// Les sprites de l'hiver et de Noël, déclarés une fois par page et réutilisés
+// par <use>. L'écureuil est celui de l'automne : ses couleurs et son animation
+// viennent de autumn.css.
+import "../styles/autumn.css";
+import "../styles/winter.css";
+
+import { SQUIRREL_CLASSES, SQUIRREL_FRAMES } from "../data/autumn";
+import {
+  FIR,
+  FIR_CLASSES,
+  FLAKE_CLASSES,
+  FLAKES,
+  FOX_ASLEEP,
+  FOX_AWAKE,
+  FOX_CLASSES,
+  GIFT_CLASSES,
+  GIFTS,
+  HAT,
+  HAT_CLASSES,
+  SNOWDROP,
+  SNOWDROP_CLASSES,
+  STAR,
+  STAR_CLASSES,
+} from "../data/winter";
+import type { SpriteRows } from "../types/Autumn";
+import { spriteRects } from "../utils/season";
+
+interface Props {
+  christmas: boolean;
+}
+
+type Sprite = { id: string; rows: SpriteRows; classes: Record<string, string> };
+
+const { christmas } = Astro.props;
+
+const sprites: Sprite[] = [
+  ...Object.entries(FLAKES).map(([size, rows]) => ({
+    id: `wi-flake-${size}`,
+    rows,
+    classes: FLAKE_CLASSES,
+  })),
+  { id: "wi-fox", rows: FOX_ASLEEP, classes: FOX_CLASSES },
+  { id: "wi-fox-awake", rows: FOX_AWAKE, classes: FOX_CLASSES },
+  { id: "wi-fir", rows: FIR, classes: FIR_CLASSES },
+  { id: "wi-snowdrop", rows: SNOWDROP, classes: SNOWDROP_CLASSES },
+  ...SQUIRREL_FRAMES.map((rows, i) => ({
+    id: `wi-squirrel-${i + 1}`,
+    rows,
+    classes: SQUIRREL_CLASSES,
+  })),
+];
+
+if (christmas) {
+  sprites.push(
+    { id: "wi-hat", rows: HAT, classes: HAT_CLASSES },
+    { id: "wi-star", rows: STAR, classes: STAR_CLASSES },
+    ...GIFTS.map((rows, i) => ({
+      id: `wi-gift-${i + 1}`,
+      rows,
+      classes: GIFT_CLASSES,
+    })),
+  );
+}
+---
+
+<svg class="wi-sprites" aria-hidden="true" focusable="false">
+  <defs>
+    {
+      sprites.map(({ id, rows, classes }) => (
+        <symbol id={id} viewBox={`0 0 ${rows[0].length} ${rows.length}`}>
+          {spriteRects(rows, classes).map((rect) => (
+            <rect
+              x={rect.x}
+              y={rect.y}
+              width={rect.width}
+              height="1"
+              class={rect.className}
+            />
+          ))}
+        </symbol>
+      ))
+    }
+  </defs>
+</svg>

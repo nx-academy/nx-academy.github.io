@@ -1,0 +1,394 @@
+/* Décor des thèmes d'hiver et de Noël, en pixel art.
+   Généré au build seulement autour de la saison (src/utils/winter), et
+   affiché seulement quand html porte « season-winter ». Noël ajoute la classe
+   « is-christmas ». Les couleurs du site et celles de la neige vivent dans
+   public/styles/theme.css ; l'écureuil et l'allure des messages, dans
+   autumn.css. */
+
+:root {
+  --wi-fox-body: #d9702f;
+  --wi-fox-tail: #b9551c;
+  --wi-fox-white: #fbf3e6;
+  --wi-fox-ear: #4a2412;
+  --wi-red: #d8343f;
+  --wi-gold: #f2b632;
+  --wi-green: #3f9b57;
+  --wi-blue: #4a8fdc;
+  --wi-white: #fbfdff;
+  --wi-trunk: #6b4a30;
+}
+
+.wi-deco {
+  display: none;
+}
+
+html.season-winter .wi-deco {
+  display: block;
+}
+
+/* Noël : visible seulement en décembre, même si le dernier build le contient */
+html:not(.is-christmas) .wi-xmas {
+  display: none;
+}
+
+.wi-sprites {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.wi-deco svg {
+  shape-rendering: crispEdges;
+}
+
+/* ---- Couleurs des sprites ---- */
+.wi-flake {
+  fill: var(--wi-flake);
+}
+.wi-fox-body {
+  fill: var(--wi-fox-body);
+}
+.wi-fox-tail {
+  fill: var(--wi-fox-tail);
+}
+.wi-fox-white {
+  fill: var(--wi-fox-white);
+}
+.wi-fox-ear,
+.wi-fox-eye {
+  fill: var(--wi-fox-ear);
+}
+.wi-fir {
+  fill: var(--wi-fir);
+}
+.wi-fir-d {
+  fill: var(--wi-fir-d);
+}
+.wi-trunk {
+  fill: var(--wi-trunk);
+}
+.wi-stalk {
+  fill: var(--wi-green);
+}
+.wi-red {
+  fill: var(--wi-red);
+}
+.wi-gold {
+  fill: var(--wi-gold);
+}
+.wi-green {
+  fill: var(--wi-green);
+}
+.wi-blue {
+  fill: var(--wi-blue);
+}
+.wi-white {
+  fill: var(--wi-white);
+}
+.wi-off,
+.wi-wire {
+  fill: var(--wi-wire);
+}
+.wi-snow-hi {
+  fill: var(--wi-snow-hi);
+}
+.wi-cap-hi {
+  fill: var(--wi-cap-hi);
+}
+.wi-cap-lo {
+  fill: var(--wi-cap-lo);
+}
+.wi-b-hi {
+  fill: var(--wi-branch-hi);
+}
+.wi-b-mid {
+  fill: var(--wi-branch);
+}
+.wi-b-lo {
+  fill: var(--wi-branch-lo);
+}
+
+/* ---- Branches : mêmes places que celles de l'automne ---- */
+.wi-branches {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.wi-branch {
+  position: absolute;
+  /* Collées sous le header, malgré sa marge basse */
+  top: -1.5rem;
+  height: auto;
+  /* La neige décrochée tombe plus bas que la branche */
+  overflow: visible;
+}
+
+.wi-branch rect {
+  pointer-events: auto;
+}
+
+.wi-branch .wi-gone rect {
+  pointer-events: none;
+}
+
+.wi-branch-left {
+  left: 0;
+}
+
+.wi-branch-right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+html.season-winter .wi-branches-large {
+  height: clamp(90px, 15vw, 200px);
+}
+
+.wi-branches-large .wi-branch-left {
+  width: min(46vw, 520px);
+}
+
+.wi-branches-large .wi-branch-right {
+  width: min(34vw, 380px);
+}
+
+.wi-branches-small {
+  height: 0;
+}
+
+.wi-branches-small .wi-branch {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .wi-branches-small .wi-branch {
+    display: block;
+  }
+
+  /* Jamais plus large que la marge, pour ne pas toucher au contenu */
+  .wi-branches-small .wi-branch-left {
+    width: min(calc((100vw - 1100px) / 2 - 10px), 300px);
+  }
+
+  .wi-branches-small .wi-branch-right {
+    width: min(calc((100vw - 1100px) / 2 - 30px), 220px);
+  }
+}
+
+/* ---- Guirlande : elle tient dans la marge basse du header (24 px) ---- */
+.wi-garland {
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  width: 100%;
+}
+
+.wi-twinkle-1 {
+  animation: wi-twinkle 3s steps(1) infinite;
+}
+
+.wi-twinkle-2 {
+  animation: wi-twinkle 3s steps(1) -1s infinite;
+}
+
+.wi-twinkle-3 {
+  animation: wi-twinkle 3s steps(1) -2s infinite;
+}
+
+@keyframes wi-twinkle {
+  66% {
+    opacity: 0.45;
+  }
+}
+
+/* ---- Flocons dans les marges, seulement quand elles existent ---- */
+.wi-fall {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html.season-winter .wi-fall {
+  display: none;
+}
+
+@media (min-width: 1300px) {
+  html.season-winter .wi-fall {
+    display: block;
+  }
+}
+
+.wi-fall-flake {
+  position: absolute;
+  top: 0;
+  animation: wi-fall var(--d) linear var(--delay) infinite;
+}
+
+.wi-fall-flake.wi-left {
+  left: calc(var(--x) * ((100vw - 1100px) / 2 - 30px));
+}
+
+.wi-fall-flake.wi-right {
+  right: calc(var(--x) * ((100vw - 1100px) / 2 - 30px));
+}
+
+.wi-sway {
+  display: block;
+  animation: wi-sway 5s steps(6) infinite alternate;
+}
+
+.wi-fall svg {
+  display: block;
+}
+
+@keyframes wi-fall {
+  from {
+    transform: translateY(-8vh);
+  }
+  to {
+    transform: translateY(108vh);
+  }
+}
+
+@keyframes wi-sway {
+  from {
+    transform: translateX(-12px);
+  }
+  to {
+    transform: translateX(12px);
+  }
+}
+
+/* ---- Le sol enneigé, au-dessus du footer ---- */
+.wi-ground {
+  position: relative;
+  margin-top: 4rem;
+  overflow-x: clip;
+}
+
+html.season-winter .footer-wrapper {
+  margin-top: 0;
+  border-top: 0;
+  background: var(--backgroundColorSecondary);
+}
+
+.wi-snowfield {
+  display: block;
+  width: 100%;
+  height: 120px;
+  margin-bottom: -1px;
+  /* Au-delà de 1440 px le décor grandit : le haut des sapins dépasse */
+  overflow: visible;
+}
+
+@media (min-width: 2200px) {
+  .wi-ground {
+    margin-top: 7rem;
+  }
+}
+
+.wi-snow-back {
+  fill: var(--wi-snow-back);
+}
+
+.wi-snow-front {
+  fill: var(--backgroundColorSecondary);
+}
+
+/* Le renard */
+.wi-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: wi-breathe 3.6s steps(1) infinite;
+}
+
+@keyframes wi-breathe {
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+
+.wi-zz {
+  font-family: var(--font-display);
+  font-size: 12px;
+  fill: var(--textColor);
+  opacity: 0;
+  animation: wi-zz 4.8s linear infinite;
+}
+
+.wi-zz-2 {
+  font-size: 9px;
+  animation-delay: -2.4s;
+}
+
+@keyframes wi-zz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -18px);
+  }
+}
+
+.wi-fox-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.wi-fox-alert {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--accent);
+  visibility: hidden;
+}
+
+.wi-awake .wi-breathe {
+  animation: none;
+}
+
+.wi-awake .wi-zz {
+  display: none;
+}
+
+/* Les messages : l'allure vient de .au-toast, ici seulement leur place */
+.wi-toast-top {
+  position: fixed;
+  top: 96px;
+  z-index: 1001;
+}
+
+.wi-toast-ground {
+  position: absolute;
+  bottom: 112px;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+/* ---- Moins de mouvement : le décor reste, immobile ---- */
+@media (prefers-reduced-motion: reduce) {
+  .wi-fall-flake,
+  .wi-sway,
+  .wi-breathe,
+  .wi-zz,
+  .wi-light {
+    animation: none;
+  }
+
+  html.season-winter .wi-fall,
+  .wi-zz {
+    display: none;
+  }
+}

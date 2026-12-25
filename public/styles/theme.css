@@ -221,6 +221,136 @@ html.season-autumn.theme-dark {
   --au-branch-lo: #4f3a2a;
 }
 
+/* Thème d'hiver : du 1er décembre au 19 mars (voir src/utils/winter), posé
+   comme l'automne par le script inline de BaseLayout. */
+html.season-winter.theme-light {
+  --backgroundColorPrimary: #f1f6fb;
+  --backgroundColorSecondary: #dce8f3;
+
+  --backgroundColorMobileNav: rgba(241, 246, 251, 0.92);
+
+  --borderPrimary: #bfd2e3;
+  --borderSecondary: #1f5f8b;
+
+  --accent: #1f5f8b;
+
+  --titleColor: #16324a;
+  --textColor: #41566a;
+
+  --linkColor: #16324a;
+  --linkHoverColor: #1f5f8b;
+
+  --burgerColor: #16324a;
+  --burgerHoverColor: #1f5f8b;
+
+  --buttonColorPrimary: #1f5f8b;
+  --buttonColorPrimaryHover: #1f5f8bcc;
+  --buttonColorPrimaryText: #f1f6fb;
+
+  --buttonColorSecondary: #3c6170;
+  --buttonColorSecondaryHover: #3c6170cc;
+  --buttonColorSecondaryText: #f1f6fb;
+
+  --codeBackgroundColor: #16324a;
+  --codeTextColor: #c4e4ff;
+
+  --articleLinkColor: #1f5f8b;
+  --articleLinkHoverColor: #3c6170;
+
+  --quiz-title-right: #2a6a41;
+  --quiz-title-wrong: #b3261e;
+
+  --wi-branch-hi: #80746c;
+  --wi-branch: #62564f;
+  --wi-branch-lo: #453b36;
+  --wi-cap-hi: #bcd5e9;
+  --wi-cap-lo: #93b6d2;
+  --wi-snow-hi: #ffffff;
+  --wi-snow-back: #c5d9ea;
+  --wi-flake: #a5c5df;
+  --wi-fir: #3d7359;
+  --wi-fir-d: #2a5541;
+  --wi-wire: #6d8496;
+}
+
+/* Hiver sombre : une nuit claire sur la neige */
+html.season-winter.theme-dark {
+  --backgroundColorPrimary: #0e151d;
+  --backgroundColorSecondary: #1a2633;
+
+  --backgroundColorMobileNav: rgba(14, 21, 29, 0.92);
+
+  --borderPrimary: #2c3d4f;
+  --borderSecondary: #8ecbff;
+
+  --accent: #8ecbff;
+
+  --titleColor: #eaf4fd;
+  --textColor: #b4c5d5;
+
+  --linkColor: #eaf4fd;
+  --linkHoverColor: #8ecbff;
+
+  --burgerColor: #eaf4fd;
+  --burgerHoverColor: #8ecbff;
+
+  --buttonColorPrimary: #8ecbff;
+  --buttonColorPrimaryHover: #8ecbffaa;
+  --buttonColorPrimaryText: #0e151d;
+
+  --buttonColorSecondary: #b9c9d8;
+  --buttonColorSecondaryHover: #b9c9d8aa;
+  --buttonColorSecondaryText: #0e151d;
+
+  --codeBackgroundColor: #c4e4ff;
+  --codeTextColor: #0e151d;
+
+  --articleLinkColor: #8ecbff;
+  --articleLinkHoverColor: #b9c9d8;
+
+  --quiz-title-right: #8fd6a0;
+  --quiz-title-wrong: #ff8d85;
+
+  --wi-branch-hi: #857a75;
+  --wi-branch: #655b57;
+  --wi-branch-lo: #453d3b;
+  --wi-cap-hi: #eaf4fd;
+  --wi-cap-lo: #a3bdd3;
+  --wi-snow-hi: #dcebf8;
+  --wi-snow-back: #2b3d50;
+  --wi-flake: #c9e0f3;
+  --wi-fir: #3a6e58;
+  --wi-fir-d: #264c3d;
+  --wi-wire: #56697b;
+}
+
+/* Noël : l'hiver, avec du rouge et du vert sapin jusqu'au 31 décembre */
+html.season-winter.is-christmas.theme-light {
+  --borderSecondary: #a8242f;
+  --accent: #a8242f;
+  --linkHoverColor: #a8242f;
+  --burgerHoverColor: #a8242f;
+  --buttonColorPrimary: #a8242f;
+  --buttonColorPrimaryHover: #a8242fcc;
+  --buttonColorSecondary: #2a6140;
+  --buttonColorSecondaryHover: #2a6140cc;
+  --articleLinkColor: #a8242f;
+  --articleLinkHoverColor: #2a6140;
+}
+
+html.season-winter.is-christmas.theme-dark {
+  --borderSecondary: #ff8d85;
+  --accent: #ff8d85;
+  --linkHoverColor: #ff8d85;
+  --burgerHoverColor: #ff8d85;
+  --buttonColorPrimary: #ff8d85;
+  --buttonColorPrimaryHover: #ff8d85aa;
+  --buttonColorSecondary: #8fd6a0;
+  --buttonColorSecondaryHover: #8fd6a0aa;
+  --articleLinkColor: #ff8d85;
+  --articleLinkHoverColor: #8fd6a0;
+}
+
 /* Thème été : plage, sable et mer.
    Désactivé : plus aucun sélecteur ne pose la classe « theme-summer ».
    Les variables sont conservées pour pouvoir le réactiver. */

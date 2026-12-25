@@ -1,0 +1,138 @@
+---
+// Les deux easter eggs de l'hiver, à la souris seulement :
+// - un clic sur une branche fait tomber le paquet de neige le plus proche ;
+// - un clic sur le renard le réveille, au troisième il s'en va.
+// Seule partie du décor qui a besoin de JavaScript côté client.
+---
+
+<div class="au-toast wi-toast-top" role="status" hidden></div>
+
+<script>
+  const reducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const $toastTop = document.querySelector<HTMLElement>(".wi-toast-top");
+  const $toastGround = document.querySelector<HTMLElement>(".wi-toast-ground");
+  const toastTimers = new Map<HTMLElement, number>();
+
+  function showToast($toast: HTMLElement | null, message: string) {
+    if (!$toast) return;
+    $toast.textContent = message;
+    $toast.hidden = false;
+    window.clearTimeout(toastTimers.get($toast));
+    toastTimers.set(
+      $toast,
+      window.setTimeout(() => {
+        $toast.hidden = true;
+      }, 3500),
+    );
+  }
+
+  /* ---- La neige des branches ---- */
+
+  function dropClump(clump: SVGGElement) {
+    clump.classList.add("wi-gone");
+    const frames = reducedMotion()
+      ? [{ opacity: 1 }, { opacity: 0 }]
+      : [
+          { transform: "translateY(0px)", opacity: 1 },
+          { transform: "translateY(260px)", opacity: 1, offset: 0.8 },
+          { transform: "translateY(320px)", opacity: 0 },
+        ];
+    clump.animate(frames, {
+      duration: reducedMotion() ? 400 : 1100,
+      easing: reducedMotion() ? "linear" : "steps(22)",
+      fill: "forwards",
+    }).onfinish = () => clump.remove();
+
+    if (!document.querySelector(".wi-clump:not(.wi-gone)")) {
+      showToast($toastTop, "Plus un flocon là-haut. L’arbre vous dit merci.");
+    }
+  }
+
+  document.querySelectorAll<SVGSVGElement>(".wi-branch").forEach((svg) => {
+    svg.addEventListener("click", (event) => {
+      let nearest: SVGGElement | undefined;
+      let best = Infinity;
+      svg
+        .querySelectorAll<SVGGElement>(".wi-clump:not(.wi-gone)")
+        .forEach((clump) => {
+          const rect = clump.getBoundingClientRect();
+          const distance = Math.hypot(
+            rect.left + rect.width / 2 - event.clientX,
+            rect.top + rect.height / 2 - event.clientY,
+          );
+          if (distance < best) {
+            best = distance;
+            nearest = clump;
+          }
+        });
+      if (nearest) dropClump(nearest);
+    });
+  });
+
+  /* ---- Le renard : un clic le réveille, trois le font partir ---- */
+
+  const $hit = document.querySelector<SVGRectElement>(".wi-fox-hit");
+  const $move = document.querySelector<SVGGElement>(".wi-fox-move");
+  const $sprite = document.querySelector<SVGUseElement>(".wi-fox-sprite");
+  const $alert = document.querySelector<SVGTextElement>(".wi-fox-alert");
+
+  if ($hit && $move && $sprite && $alert) {
+    let clicks = 0;
+    let sleepTimer: number | undefined;
+
+    const sleep = () => {
+      clicks = 0;
+      $move.classList.remove("wi-awake");
+      $sprite.setAttribute("href", "#wi-fox");
+      $alert.style.visibility = "";
+    };
+
+    const leave = () => {
+      $hit.style.display = "none";
+      let frames: Keyframe[] = [{ opacity: 1 }, { opacity: 0 }];
+      if (!reducedMotion()) {
+        // De grands bonds vers la droite, comme un renard dans la neige
+        frames = Array.from({ length: 13 }, (_, i) => ({
+          transform: `translate(${i * 75}px, ${i % 2 ? -16 : 0}px)`,
+          offset: i / 12,
+        }));
+      }
+      $move.animate(frames, {
+        duration: reducedMotion() ? 500 : 2400,
+        easing: "linear",
+        fill: "forwards",
+      }).onfinish = () =>
+        showToast($toastGround, "Le renard finira sa sieste ailleurs.");
+    };
+
+    $hit.addEventListener("click", () => {
+      clicks++;
+      window.clearTimeout(sleepTimer);
+      $move.classList.add("wi-awake");
+      $sprite.setAttribute("href", "#wi-fox-awake");
+      $alert.textContent = "!".repeat(clicks);
+      $alert.style.visibility = "visible";
+
+      if (clicks >= 3) {
+        leave();
+        return;
+      }
+
+      if (!reducedMotion()) {
+        $move.animate(
+          [
+            { transform: "translateY(0px)" },
+            { transform: `translateY(${-4 * clicks}px)` },
+            { transform: "translateY(0px)" },
+          ],
+          { duration: 320, easing: "steps(3)" },
+        );
+      }
+
+      // Sans nouveau clic, il se rendort
+      sleepTimer = window.setTimeout(sleep, 3000);
+    });
+  }
+</script>
