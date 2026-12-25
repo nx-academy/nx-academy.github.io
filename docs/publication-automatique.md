@@ -48,6 +48,11 @@ réécriture.
   temps de la merger ?
 - **Le changelog.** Il se propose avant de s'écrire. Le robot peut mettre une
   entrée dans la PR, que Thomas corrige avant de merger.
+- **La une de l'accueil.** Elle est choisie par le titre exact d'un contenu,
+  écrit en dur dans `src/pages/index.astro` (`heroContentTitle`). Il faut y
+  penser à chaque publication, et modifier ce titre sans toucher à cette ligne
+  casse le build. Le robot la met à jour, ou elle prend le contenu le plus
+  récent ?
 
 ## Les pièges
 

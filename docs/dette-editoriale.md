@@ -8,59 +8,28 @@
 
 ## 1. Liens internes cassés vers des fiches restées en brouillon
 
-**Priorité : haute.** Ce sont des 404 en production, sur des fiches publiées et
-indexées.
+**Fermé le 25 décembre 2026.** Les deux 404 relevés en septembre se sont fermés
+à la publication de `github-actions-vs-gitlab-ci` et de
+`optimiser-workflows-github-actions`.
 
-Les brouillons sont routés en `/drafts/<slug>` (exclus du sitemap par
-`astro.config.ts`), donc les URLs `/fiches/<slug>` citées n'existent pas.
+**Le problème inverse était apparu entre-temps** : des contenus publiés
+pointaient encore vers l'ancienne adresse `/drafts/<slug>` d'un contenu sorti
+depuis. Neuf liens de ce type, dans cinq fiches Docker et cloud, donnaient un
+404 en production. Ils ont été réparés dans la #422, avec les autres liens morts
+du site (fiche Box Sizing supprimée, liens du changelog, liens externes mal
+écrits, article du Feed jamais écrit).
 
-| Fichier source                                             | Ligne    | Lien mort                                    | État            |
-| ---------------------------------------------------------- | -------- | -------------------------------------------- | --------------- |
-| `src/pages/fiches/declencher-workflow-github-actions.md`   | 356      | `/fiches/github-actions-vs-gitlab-ci`        | **ouvert**      |
-| `src/pages/fiches/reutiliser-workflow-github-actions.md`   | 206      | `/fiches/optimiser-workflows-github-actions` | **ouvert**      |
-| `src/pages/fiches/deployer-image-docker-github-actions.md` | 84 · 267 | `/fiches/gerer-secrets-github-actions`       | fermé (08/2026) |
-| `src/pages/fiches/decouvrir-docker-swarm.md`               | 231      | `/fiches/bien-gerer-secrets-docker/`         | fermé (07/2026) |
+La règle à retenir : **publier un contenu, c'est aussi basculer les liens
+`/drafts/<slug>` qui le visent, dans tout le site.** Pour les trouver :
 
-Il reste donc **deux 404** de ce type. Le second est neuf : publier
-`reutiliser-workflow-github-actions` en août a mis en ligne un lien vers
-`optimiser-workflows-github-actions`, resté brouillon. C'est exactement le
-mécanisme que ce chantier décrit, et il s'est reproduit — d'où l'intérêt de
-sortir les deux brouillons en premier, ce que fait le planning de
-[calendrier-editorial.md](./calendrier-editorial.md) (07/09 et 09/09/2026).
+```bash
+grep -rn "/drafts/<slug>" src
+```
 
-Deux fiches attendent encore dans `src/pages/drafts/` :
-`github-actions-vs-gitlab-ci` et `optimiser-workflows-github-actions`. Elles
-sont rédigées, front matter complet. Le [calendrier](./calendrier-editorial.md)
-marquait « Comment optimiser vos workflows GitHub Actions ? » comme **DONE**
-alors que la fiche n'est pas publiée — corrigé le 5 septembre 2026.
+Le robot de [publication-automatique.md](./publication-automatique.md) devra
+s'en charger.
 
-Trois liens `/drafts/` figurent par ailleurs dans des contenus publiés
-(`prendre-en-main-pico-8`, `pico-8-ou-pygame`, `decouvrir-pico-8`, tous vers
-`premier-jeu-simple-pico-8`). Ce ne sont pas des 404, mais ils envoient le
-lecteur hors sitemap : à basculer le jour où le brouillon sort (14/09/2026).
-
-**Ce qu'il manque pour les publier : les visuels, essentiellement.** Toutes
-pointent vers un `imgSrc` dans `/images/cheatsheets/`, mais le `<slug>.webp`
-correspondant n'existe pas — c'est vrai des **dix** brouillons du dépôt, pas
-seulement de ceux-ci, et c'est le vrai goulot du calendrier : il faut produire
-le visuel pixel art, le déposer en `raw/cheatsheets/<slug>.png` et lancer
-`npm run optimize-images`.
-
-Plus, pour chacune : vérifier `serie: cicd` (indispensable pour le rayon CI/CD),
-rafraîchir `publishedDate`, `git mv` vers `src/pages/fiches/`.
-
-**Deux issues possibles**, la première étant nettement préférable :
-
-1. **Publier** les brouillons (le contenu est écrit, il ne manque que les
-   visuels et un passage de relecture) — ça ferme les 404 et ça termine le
-   cluster CI/CD cadré dans
-   [`cluster-cicd-github-actions.md`](./cluster-cicd-github-actions.md).
-2. À défaut, **retirer les deux liens** des fiches publiées, en attendant.
-
-Ne rien faire est la seule option à écarter : les fiches concernées sont parmi
-les plus visitées du site.
-
-## 2. Tags absents sur la majorité des fiches
+## 2. Tags absents sur une partie des fiches
 
 **Priorité : moyenne.** Pas de casse visible, mais le bloc « À lire ensuite »
 tourne au ralenti.
@@ -70,7 +39,12 @@ tourne au ralenti.
 le classement retombe sur l'ordre chronologique, et le rapprochement entre deux
 séries (Docker ↔ CI/CD ↔ Cloud) ne peut pas se faire du tout.
 
-État actuel des 24 fiches publiées, recompté le 5 septembre 2026 :
+**Recompté le 25 décembre 2026 : 10 fiches sur 31 sont encore sans tags.** Dans
+le rayon CI/CD, il reste `artefact-github-actions`,
+`declencher-workflow-github-actions`, `github-actions-vs-gitlab-ci` et
+`reutiliser-workflow-github-actions`.
+
+État des 24 fiches publiées au 5 septembre 2026, pour mémoire :
 
 - **11 taguées** : les six fiches Docker (`bien-faire-multi-stage-build`,
   `bien-gerer-reseaux-docker`, `bien-gerer-secrets-docker`,

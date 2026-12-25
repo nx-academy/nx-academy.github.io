@@ -25,22 +25,23 @@ exactement ce qui est arrivé aux deux fichiers que celui-ci remplace.
 
 Une ligne par fonctionnalité, pour ne pas la reproposer.
 
-| Fonctionnalité                        | Où ça vit                                         |
-| ------------------------------------- | ------------------------------------------------- |
-| Flux RSS                              | `src/pages/rss.xml.js`                            |
-| Sitemap, brouillons exclus            | `astro.config.ts`, brouillons routés en `/drafts` |
-| Sommaire collant                      | `src/components/StickyOutline.astro`              |
-| Thème clair / sombre système          | `src/styles/`                                     |
-| Page 404                              | `src/pages/404.astro`                             |
-| Page de présentation de cours         | `src/layouts/CourseLandingLayout.astro`           |
-| Quiz et quiz arcade                   | `src/components/Quiz.jsx`, `QuizArcade.jsx`       |
-| Reprise de lecture (`localStorage`)   | `src/components/ResumeSnackbar.jsx`               |
-| Bouton « copier le code »             | `src/utils/articleEnhancements/`                  |
-| Barre de progression de lecture       | `src/utils/articleEnhancements/`                  |
-| « À lire ensuite » par pertinence     | `src/utils/relatedContent/`                       |
-| Changelog en data collection YAML     | `src/content/changelog/`, voir la doc dédiée      |
-| Feed, brèves publiées depuis `nx-mcp` | `src/lib/db/`, `src/utils/news/`                  |
-| Récap mensuel semi-automatisé         | `nx-mcp`, articles `le-recap-*`                   |
+| Fonctionnalité                          | Où ça vit                                                 |
+| --------------------------------------- | --------------------------------------------------------- |
+| Flux RSS                                | `src/pages/rss.xml.js`                                    |
+| Sitemap, brouillons exclus              | `astro.config.ts`, brouillons routés en `/drafts`         |
+| Sommaire collant                        | `src/components/StickyOutline.astro`                      |
+| Thème clair / sombre système            | `src/styles/`                                             |
+| Page 404                                | `src/pages/404.astro`                                     |
+| Page de présentation de cours           | `src/layouts/CourseLandingLayout.astro`                   |
+| Quiz et quiz arcade                     | `src/components/Quiz.jsx`, `QuizArcade.jsx`               |
+| Reprise de lecture (`localStorage`)     | `src/components/ResumeSnackbar.jsx`                       |
+| Bouton « copier le code »               | `src/utils/articleEnhancements/`                          |
+| Barre de progression de lecture         | `src/utils/articleEnhancements/`                          |
+| « À lire ensuite » par pertinence       | `src/utils/relatedContent/`                               |
+| Changelog en data collection YAML       | `src/content/changelog/`, voir la doc dédiée              |
+| Feed, brèves publiées depuis `nx-mcp`   | `src/lib/db/`, `src/utils/news/`                          |
+| Récap mensuel semi-automatisé           | `nx-mcp`, articles `le-recap-*`                           |
+| Thèmes de saison (automne, hiver, Noël) | `src/utils/season/`, `src/utils/winter/`, voir leurs docs |
 
 Le maillage `serie` / `tags` mérite une précision : les deux champs existent
 dans le frontmatter et alimentent le scoring de `relatedContent`, mais **aucune
