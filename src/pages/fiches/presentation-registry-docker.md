@@ -118,7 +118,7 @@ registry et comment la récupérer.
 
 Avant d’envoyer vos images dans un registry ou d’en récupérer certaines,
 notamment si elles sont privées, il faut vous y authentifier. On va prendre
-l'exemple ici de [Docker Hub](hub.docker.com). Créez votre compte (c'est
+l'exemple ici de [Docker Hub](https://hub.docker.com). Créez votre compte (c'est
 gratuit) si ce n’est pas déjà fait.
 
 <br>

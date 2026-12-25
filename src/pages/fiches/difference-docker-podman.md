@@ -360,7 +360,7 @@ un peu l'outillage autour**.
 
 Et puisque Podman regarde vers Kubernetes, la prochaine fiche pose justement la
 question de l'orchestration :
-[Docker Swarm ou Kubernetes](/drafts/difference-docker-swarm-kubernetes) ?
+[Docker Swarm ou Kubernetes](/fiches/difference-docker-swarm-kubernetes) ?
 Restez dans le coin 😉.
 
 D'ici là, je vous invite :

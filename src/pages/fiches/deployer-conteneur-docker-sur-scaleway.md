@@ -76,7 +76,7 @@ howTo:
         max-scale pour arbitrer entre coût, réactivité et facture.
 ---
 
-[La fiche précédente](/drafts/deployer-conteneur-docker-dans-le-cloud) déroulait
+[La fiche précédente](/fiches/deployer-conteneur-docker-dans-le-cloud) déroulait
 six étapes pour faire tourner une image dans le cloud, sans jamais nommer de
 fournisseur. C'était voulu : les noms changent d'un service à l'autre, les
 étapes non.
@@ -350,7 +350,7 @@ la mise à l'échelle des deux côtés**.
 
 D'ici là, je vous invite :
 
-- [à relire la fiche sur le déploiement dans le cloud](/drafts/deployer-conteneur-docker-dans-le-cloud)
+- [à relire la fiche sur le déploiement dans le cloud](/fiches/deployer-conteneur-docker-dans-le-cloud)
   si vous voulez le raisonnement derrière les six étapes ;
 - [à (re)commencer le cours sur les GitHub Actions](/cours/ci-cd-github-actions/)
   pour que la construction de l'image parte d'un workflow plutôt que de votre

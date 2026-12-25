@@ -292,7 +292,7 @@ peu de réversibilité**.
 
 Dans la prochaine fiche, on arrête de parler de modèles et on met les mains dans
 le cambouis :
-[comment déployer un conteneur Docker dans le cloud](/drafts/deployer-conteneur-docker-dans-le-cloud),
+[comment déployer un conteneur Docker dans le cloud](/fiches/deployer-conteneur-docker-dans-le-cloud),
 de l'image poussée sur un registry jusqu'au healthcheck qui tourne. À très vite
 😉.
 
