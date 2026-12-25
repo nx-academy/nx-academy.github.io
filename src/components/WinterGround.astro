@@ -1,0 +1,153 @@
+---
+// Le sol enneigé au-dessus du footer : des sapins, le renard qui dort et
+// l'écureuil qui passe. À Noël, le grand sapin est décoré. En fin d'hiver, la
+// neige baisse et les perce-neige sortent.
+import { SQUIRREL_FRAMES } from "../data/autumn";
+import {
+  FIR,
+  FIR_LIGHTS,
+  FOX_ASLEEP,
+  GIFTS,
+  GROUND,
+  HAT,
+  HAT_OFFSET,
+  SNOWDROP,
+  STAR,
+} from "../data/winter";
+import type { SpriteRows } from "../types/Autumn";
+import { PIXEL } from "../utils/season";
+import {
+  christmasProgress,
+  litCount,
+  restOnSnow,
+  snowDepth,
+  snowdropCount,
+  snowHeight,
+  snowPath,
+} from "../utils/winter";
+
+interface Props {
+  christmas: boolean;
+}
+
+const { christmas } = Astro.props;
+const now = new Date();
+const depth = snowDepth(now);
+
+const place = (x: number, rows: SpriteRows, sink?: number) =>
+  restOnSnow(x, rows[0].length, rows.length, depth, sink);
+
+const firs = GROUND.firs.map((x) => place(x, FIR));
+const [mainFir] = firs;
+const fox = place(GROUND.fox, FOX_ASLEEP);
+const gifts = GIFTS.map((rows, i) => place(GROUND.gifts[i], rows, 0));
+const snowdrops = GROUND.snowdrops
+  .slice(0, snowdropCount(now, GROUND.snowdrops.length))
+  .map((x) => place(x, SNOWDROP));
+
+const star = {
+  x: mainFir.x + ((FIR[0].length - STAR[0].length) / 2) * PIXEL,
+  y: mainFir.y - 2 * PIXEL,
+  width: STAR[0].length * PIXEL,
+  height: STAR.length * PIXEL,
+};
+const lit = litCount(christmasProgress(now), FIR_LIGHTS.length);
+
+const squirrel = {
+  width: SQUIRREL_FRAMES[0][0].length,
+  height: SQUIRREL_FRAMES[0].length,
+};
+---
+
+<div class="wi-ground wi-deco">
+  <!-- Le message de départ du renard, posé au-dessus de la neige -->
+  <div class="au-toast wi-toast-ground" role="status" hidden></div>
+
+  <svg
+    aria-hidden="true"
+    class="wi-snowfield"
+    viewBox={`0 0 ${GROUND.width} ${GROUND.height}`}
+    preserveAspectRatio="xMidYMax slice"
+  >
+    <path class="wi-snow-back" d={snowPath(depth, "back")}></path>
+    {firs.map((fir) => <use href="#wi-fir" {...fir} />)}
+    {
+      christmas && (
+        <g class="wi-xmas">
+          {FIR_LIGHTS.map((light, i) => (
+            <rect
+              x={mainFir.x + light.x * PIXEL}
+              y={mainFir.y + light.y * PIXEL}
+              width={PIXEL}
+              height={PIXEL}
+              class:list={[
+                "wi-light",
+                i < lit ? `wi-${light.color}` : "wi-off",
+                i < lit && `wi-twinkle-${(i % 3) + 1}`,
+              ]}
+            />
+          ))}
+          <use href="#wi-star" {...star} />
+          {gifts.map((gift, i) => (
+            <use href={`#wi-gift-${i + 1}`} {...gift} />
+          ))}
+        </g>
+      )
+    }
+    <g transform={`translate(${fox.x} ${fox.y})`}>
+      <g class="wi-fox-move">
+        <g class="wi-breathe">
+          <use
+            class="wi-fox-sprite"
+            href="#wi-fox"
+            width={fox.width}
+            height={fox.height}></use>
+          {
+            christmas && (
+              <use
+                class="wi-xmas"
+                href="#wi-hat"
+                x={HAT_OFFSET.x * PIXEL}
+                y={HAT_OFFSET.y * PIXEL}
+                width={HAT[0].length * PIXEL}
+                height={HAT.length * PIXEL}
+              />
+            )
+          }
+        </g>
+        <text class="wi-zz" x="76" y="-2">z</text>
+        <text class="wi-zz wi-zz-2" x="84" y="-10">z</text>
+        <text class="wi-fox-alert" x="84" y="0" text-anchor="middle"></text>
+      </g>
+    </g>
+    {snowdrops.map((flower) => <use href="#wi-snowdrop" {...flower} />)}
+    <path class="wi-snow-front" d={snowPath(depth, "front")}></path>
+    <rect
+      class="wi-fox-hit"
+      x={fox.x - 6}
+      y={fox.y - 8}
+      width={fox.width + 12}
+      height={fox.height + 12}></rect>
+  </svg>
+
+  <span
+    class="au-squirrel"
+    style={`bottom: ${snowHeight(GROUND.fox, depth) - 4}px`}
+    aria-hidden="true"
+  >
+    <span class="au-hop">
+      <svg viewBox={`0 0 ${squirrel.width} ${squirrel.height}`}>
+        {
+          SQUIRREL_FRAMES.map((_, i) => (
+            <use
+              class={`au-frame-${i + 1}`}
+              href={`#wi-squirrel-${i + 1}`}
+              width={squirrel.width}
+              height={squirrel.height}
+            />
+          ))
+        }
+      </svg>
+    </span>
+  </span>
+</div>

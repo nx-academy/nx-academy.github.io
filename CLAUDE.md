@@ -83,6 +83,9 @@ Le reste :
 - **Thème d'automne** (1er octobre – 30 novembre) : une classe `season-autumn`
   posée sur `<html>` par-dessus `theme-light` / `theme-dark`, et un décor généré
   au build. Voir `docs/theme-automne.md` avant d'y toucher.
+- **Thèmes d'hiver et de Noël** (1er décembre – 19 mars) : même mécanique,
+  classe `season-winter`, plus `is-christmas` jusqu'au 31 décembre. Voir
+  `docs/theme-hiver.md`.
 - **Ne jamais lier un brouillon via son URL finale.** Un brouillon vit à
   `/drafts/<slug>` ; un lien vers `/fiches/<slug>` donnerait un 404 en
   production.

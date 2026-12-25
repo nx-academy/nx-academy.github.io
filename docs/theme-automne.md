@@ -71,6 +71,9 @@ contient encore le décor.
 | `theme`            | `theme-light`, `theme-dark` | Inchangée : clair ou sombre                   |
 | `season`           | absente, ou `classic-AAAA`  | `classic-2026` : automne coupé pour 2026 seul |
 
+L'hiver partage la clé `season`, avec sa propre valeur (`classic-winter-AAAA`) :
+voir [theme-hiver.md](./theme-hiver.md).
+
 Couper l'automne enregistre l'année. L'automne revient donc par défaut l'année
 suivante, sans rien migrer.
 
@@ -143,7 +146,8 @@ Pour **désactiver le thème** sans le supprimer, le plus simple est de faire
 renvoyer `false` à `shouldRenderAutumn` et de retirer le bloc « Thème d'automne
 » du script inline, comme on l'a fait pour l'été (#393).
 
-Pour **un autre thème saisonnier** (l'hiver et la neige, par exemple), le
+**L'hiver et Noël** existent depuis décembre 2026 : voir
+[theme-hiver.md](./theme-hiver.md). Pour **un autre thème saisonnier**, le
 découpage se réutilise tel quel : une classe `season-*` posée par le script
 inline, des couleurs dans `theme.css`, une util de calendrier testée, des
 composants de décor générés au build et masqués par défaut.

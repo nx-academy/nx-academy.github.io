@@ -3,8 +3,9 @@ name: Deploy NX Website to GH Pages
 on:
   push:
     branches: ["main"]
-  # Chaque lundi à 5 h UTC : fait avancer le thème d'automne (branches qui se
-  # dégarnissent, tapis qui s'épaissit) même sans merge. Voir src/utils/season.
+  # Chaque lundi à 5 h UTC : fait avancer les thèmes de saison (feuilles qui
+  # tombent, neige qui s'épaissit puis fond) même sans merge. Voir
+  # src/utils/season et src/utils/winter.
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:

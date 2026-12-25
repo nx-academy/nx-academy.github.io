@@ -4,6 +4,9 @@ order: 12
 tasks:
   - kind: done
     content: |-
+      NX passe en mode hiver jusqu'au 19 mars : de la neige sur les branches, des flocons et un renard qui dort près du footer. Et jusqu'au 31 décembre, il a même sorti le bonnet, le sapin et la guirlande.
+  - kind: done
+    content: |-
       Sortie d'un nouvel article <a href="/articles/cloud-souverain" target="_blank">sur le Cloud souverain</a> : trois questions qui se cachent derrière un seul mot.
   - kind: fix
     content: |-

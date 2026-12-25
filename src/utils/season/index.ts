@@ -100,9 +100,8 @@ export function leafSize(shape: LeafShape): { width: number; height: number } {
   return { width: rows[0].length, height: rows.length };
 }
 
-/** Pixellise les courbes d'une branche, avec trois tons : la lumière sur le
-    dessus, l'ombre dessous. Coordonnées en px. */
-export function branchRects(curves: BranchCurve[]): PixelRect[] {
+/** Les cellules couvertes par les courbes d'une branche, en « x,y ». */
+export function branchCells(curves: BranchCurve[]): Set<string> {
   const cells = new Set<string>();
   for (const [x0, y0, cx, cy, x1, y1, t0, t1] of curves) {
     const steps = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 3);
@@ -118,15 +117,16 @@ export function branchRects(curves: BranchCurve[]): PixelRect[] {
       }
     }
   }
+  return cells;
+}
 
+/** Transforme des cellules en rectangles, en fusionnant les voisines d'une
+    même ligne et d'une même couleur. Coordonnées en px. */
+export function cellRects(cells: [number, number, string][]): PixelRect[] {
   const rows = new Map<number, [number, string][]>();
-  for (const key of cells) {
-    const [x, y] = key.split(",").map(Number);
-    const up = cells.has(`${x},${y - 1}`);
-    const down = cells.has(`${x},${y + 1}`);
-    const tone = !up && down ? "au-b-hi" : up && !down ? "au-b-lo" : "au-b-mid";
+  for (const [x, y, className] of cells) {
     if (!rows.has(y)) rows.set(y, []);
-    rows.get(y)!.push([x, tone]);
+    rows.get(y)!.push([x, className]);
   }
 
   const rects: PixelRect[] = [];
@@ -152,6 +152,24 @@ export function branchRects(curves: BranchCurve[]): PixelRect[] {
     }
   }
   return rects;
+}
+
+/** Pixellise les courbes d'une branche, avec trois tons : la lumière sur le
+    dessus, l'ombre dessous. Coordonnées en px. */
+export function branchRects(
+  curves: BranchCurve[],
+  prefix = "au-b",
+): PixelRect[] {
+  const cells = branchCells(curves);
+  return cellRects(
+    [...cells].map((key) => {
+      const [x, y] = key.split(",").map(Number);
+      const up = cells.has(`${x},${y - 1}`);
+      const down = cells.has(`${x},${y + 1}`);
+      const tone = !up && down ? "hi" : up && !down ? "lo" : "mid";
+      return [x, y, `${prefix}-${tone}`];
+    }),
+  );
 }
 
 /** Les feuilles encore accrochées à ce stade de la saison, placées en px.

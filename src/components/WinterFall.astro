@@ -1,0 +1,62 @@
+---
+// Les flocons, dans les marges latérales, jamais sur le texte. Leur nombre
+// suit l'épaisseur de neige : ils se font rares pendant la fonte.
+import { FLAKES } from "../data/winter";
+import { PIXEL } from "../utils/season";
+import { flakeCount, snowDepth } from "../utils/winter";
+
+type Flake = {
+  side: "left" | "right";
+  /** Position dans la marge, de 0 (bord) à 1 (contenu). */
+  x: number;
+  duration: number;
+  delay: number;
+  size: keyof typeof FLAKES;
+};
+
+// Dans l'ordre où ils disparaissent à la fonte : les derniers en tête
+const ALL: Flake[] = [
+  { side: "left", x: 0.3, duration: 24, delay: -3, size: "medium" },
+  { side: "right", x: 0.6, duration: 27, delay: -15, size: "medium" },
+  { side: "left", x: 0.75, duration: 19, delay: -11, size: "small" },
+  { side: "right", x: 0.2, duration: 21, delay: -6, size: "small" },
+  { side: "left", x: 0.5, duration: 32, delay: -22, size: "large" },
+  { side: "right", x: 0.8, duration: 18, delay: -2, size: "small" },
+  { side: "left", x: 0.1, duration: 20, delay: -16, size: "small" },
+  { side: "right", x: 0.4, duration: 34, delay: -27, size: "large" },
+  { side: "left", x: 0.9, duration: 26, delay: -19, size: "medium" },
+  { side: "right", x: 0.05, duration: 25, delay: -20, size: "medium" },
+  { side: "left", x: 0.62, duration: 17, delay: -5, size: "small" },
+  { side: "right", x: 0.7, duration: 20, delay: -10, size: "small" },
+];
+
+const flakes = ALL.slice(0, flakeCount(snowDepth(new Date()), ALL.length));
+---
+
+<div class="wi-fall wi-deco" aria-hidden="true">
+  {
+    flakes.map((flake) => {
+      const size = FLAKES[flake.size].length;
+      return (
+        <span
+          class:list={["wi-fall-flake", `wi-${flake.side}`]}
+          style={`--x: ${flake.x}; --d: ${flake.duration}s; --delay: ${flake.delay}s`}
+        >
+          <span class="wi-sway">
+            <svg
+              width={size * PIXEL}
+              height={size * PIXEL}
+              viewBox={`0 0 ${size} ${size}`}
+            >
+              <use
+                href={`#wi-flake-${flake.size}`}
+                width={size}
+                height={size}
+              />
+            </svg>
+          </span>
+        </span>
+      );
+    })
+  }
+</div>

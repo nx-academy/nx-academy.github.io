@@ -30,14 +30,31 @@ import ResumeSnackbar from "../components/ResumeSnackbar"
 import ScrollToTopButton from "../components/ScrollToTopButton.astro"
 import Seo from "../components/Seo.astro"
 import SvgIcons from "../components/SvgIcons.astro"
+import WinterBranches from "../components/WinterBranches.astro"
+import WinterEasterEggs from "../components/WinterEasterEggs.astro"
+import WinterFall from "../components/WinterFall.astro"
+import WinterGround from "../components/WinterGround.astro"
+import WinterSprites from "../components/WinterSprites.astro"
 import { AUTUMN_END, AUTUMN_START, shouldRenderAutumn } from "../utils/season"
+import { CHRISTMAS_END, shouldRenderChristmas, shouldRenderWinter, WINTER_END, WINTER_START } from "../utils/winter"
 
 const { title, description, breadcrumbs, image, imageAlt, pubDate, pageType, author, noindex, schemas } = Astro.props
 const { pathname } = Astro.url
 
-// Le décor d'automne n'est généré qu'autour de la saison ; le script inline
-// décide ensuite, chez le lecteur, s'il s'affiche.
-const autumnDecor = shouldRenderAutumn(new Date())
+// Un décor n'est généré qu'autour de sa saison ; le script inline décide
+// ensuite, chez le lecteur, s'il s'affiche.
+const now = new Date()
+const variant = pathname === "/" ? "large" : "small"
+const autumnDecor = shouldRenderAutumn(now)
+const winterDecor = shouldRenderWinter(now)
+const christmas = shouldRenderChristmas(now)
+const calendar = {
+  autumnStart: AUTUMN_START,
+  autumnEnd: AUTUMN_END,
+  winterStart: WINTER_START,
+  winterEnd: WINTER_END,
+  christmasEnd: CHRISTMAS_END,
+}
 ---
 
 <html lang="fr">
@@ -66,7 +83,7 @@ const autumnDecor = shouldRenderAutumn(new Date())
       schemas={schemas}
     />
 
-    <script is:inline define:vars={{ autumnStart: AUTUMN_START, autumnEnd: AUTUMN_END }}>
+    <script is:inline define:vars={{ calendar }}>
       (function() {
         // « theme-summer » est désactivé : une valeur devenue invalide en
         // localStorage retombe sur la préférence système.
@@ -80,17 +97,33 @@ const autumnDecor = shouldRenderAutumn(new Date())
           document.documentElement.className = isDarkTheme ? "theme-dark" : "theme-light"
         }
 
-        // Thème d'automne, par-dessus clair ou sombre. Actif par défaut pendant
-        // la saison ; le couper vaut pour l'année en cours seulement.
+        // Une saison, par-dessus clair ou sombre. Active par défaut ; la couper
+        // vaut pour cette saison et cette année seulement (data-season-off est
+        // la valeur que le bouton du header enregistre).
+        const root = document.documentElement
         const now = new Date()
         const year = now.getFullYear()
-        const start = new Date(year, autumnStart.month, autumnStart.day)
-        const end = new Date(year, autumnEnd.month, autumnEnd.day + 1)
+        const from = (y, d) => new Date(y, d.month, d.day)
+        const after = (y, d) => new Date(y, d.month, d.day + 1)
 
-        if (now >= start && now < end) {
-          document.documentElement.classList.add("season-available")
-          if (localStorage.getItem("season") !== "classic-" + year) {
-            document.documentElement.classList.add("season-autumn")
+        const setSeason = (season, off) => {
+          root.dataset.season = season
+          root.dataset.seasonOff = off
+          root.classList.add("season-available")
+          if (localStorage.getItem("season") !== off) {
+            root.classList.add("season-" + season)
+          }
+        }
+
+        // L'hiver est à cheval sur deux années : il porte celle de décembre
+        const winterYear = now < after(year, calendar.winterEnd) ? year - 1 : year
+
+        if (now >= from(year, calendar.autumnStart) && now < after(year, calendar.autumnEnd)) {
+          setSeason("autumn", "classic-" + year)
+        } else if (now >= from(winterYear, calendar.winterStart)) {
+          setSeason("winter", "classic-winter-" + winterYear)
+          if (now < after(winterYear, calendar.christmasEnd)) {
+            root.classList.add("is-christmas")
           }
         }
       }())
@@ -112,8 +145,10 @@ const autumnDecor = shouldRenderAutumn(new Date())
     <div class="page-wrapper">
       <SvgIcons />
       {autumnDecor && <AutumnSprites />}
+      {winterDecor && <WinterSprites christmas={christmas} />}
       <Header />
-      {autumnDecor && <AutumnBranches variant={pathname === "/" ? "large" : "small"} />}
+      {autumnDecor && <AutumnBranches variant={variant} />}
+      {winterDecor && <WinterBranches variant={variant} christmas={christmas} />}
       {
         pathname !== "/" && <Breadcrumbs breadcrumbs={breadcrumbs} />
       }
@@ -121,11 +156,14 @@ const autumnDecor = shouldRenderAutumn(new Date())
         <slot />
       </div>
       {autumnDecor && <AutumnGround />}
+      {winterDecor && <WinterGround christmas={christmas} />}
       <Footer />
       <ScrollToTopButton />
       <ResumeSnackbar client:load />
       {autumnDecor && <AutumnFall />}
       {autumnDecor && <AutumnEasterEggs />}
+      {winterDecor && <WinterFall />}
+      {winterDecor && <WinterEasterEggs />}
     </div>
   </body>
 </html>

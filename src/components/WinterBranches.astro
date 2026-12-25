@@ -1,0 +1,108 @@
+---
+// Les branches de l'hiver, sous le header : celles de l'automne, nues et
+// enneigées. En décembre, une guirlande court sur toute la largeur.
+import { BRANCH_LEFT, BRANCH_RIGHT } from "../data/autumn";
+import { GARLAND } from "../data/winter";
+import { branchRects, PIXEL } from "../utils/season";
+import {
+  branchSnow,
+  christmasProgress,
+  garland,
+  snowDepth,
+} from "../utils/winter";
+
+interface Props {
+  variant: "large" | "small";
+  christmas: boolean;
+}
+
+const { variant, christmas } = Astro.props;
+const now = new Date();
+const depth = snowDepth(now);
+
+const branches = [
+  { side: "left", branch: BRANCH_LEFT },
+  { side: "right", branch: BRANCH_RIGHT },
+].map(({ side, branch }) => ({
+  side,
+  viewBox: `0 0 ${branch.width} ${branch.height}`,
+  rects: branchRects(branch.curves, "wi-b"),
+  clumps: branchSnow(branch.curves, depth),
+}));
+
+const { wire, bulbs } = garland(christmasProgress(now));
+const tile = { width: GARLAND.width * PIXEL, height: GARLAND.height * PIXEL };
+---
+
+<div
+  class:list={["wi-branches", "wi-deco", `wi-branches-${variant}`]}
+  aria-hidden="true"
+>
+  {
+    branches.map(({ side, viewBox, rects, clumps }) => (
+      <svg class:list={["wi-branch", `wi-branch-${side}`]} viewBox={viewBox}>
+        {rects.map((rect) => (
+          <rect
+            x={rect.x}
+            y={rect.y}
+            width={rect.width}
+            height={PIXEL}
+            class={rect.className}
+          />
+        ))}
+        {clumps.map((clump) => (
+          <g class="wi-clump">
+            {clump.map((rect) => (
+              <rect
+                x={rect.x}
+                y={rect.y}
+                width={rect.width}
+                height={PIXEL}
+                class={rect.className}
+              />
+            ))}
+          </g>
+        ))}
+      </svg>
+    ))
+  }
+
+  {
+    christmas && (
+      <svg class="wi-garland wi-xmas" height={tile.height}>
+        <defs>
+          <pattern
+            id="wi-garland-tile"
+            width={tile.width}
+            height={tile.height}
+            patternUnits="userSpaceOnUse"
+          >
+            {wire.map((rect) => (
+              <rect
+                x={rect.x}
+                y={rect.y}
+                width={rect.width}
+                height={PIXEL}
+                class={rect.className}
+              />
+            ))}
+            {bulbs.map((bulb, i) => (
+              <rect
+                x={bulb.x * PIXEL}
+                y={bulb.y * PIXEL}
+                width={PIXEL}
+                height={2 * PIXEL}
+                class:list={[
+                  "wi-light",
+                  bulb.lit ? `wi-${bulb.color}` : "wi-off",
+                  bulb.lit && `wi-twinkle-${(i % 3) + 1}`,
+                ]}
+              />
+            ))}
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#wi-garland-tile)" />
+      </svg>
+    )
+  }
+</div>

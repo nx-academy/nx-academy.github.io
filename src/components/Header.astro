@@ -1,15 +1,19 @@
 ---
 import { LEAF_SPRITES } from "../data/autumn";
+import { SNOWFLAKE_ICON } from "../data/winter";
 import { spriteRects } from "../utils/season";
 
 const path = Astro.url.pathname;
 
-// Icône du thème d'automne : la feuille d'érable du décor, en currentColor
-const mapleIcon = spriteRects(LEAF_SPRITES.maple, {
-  a: "leaf",
-  b: "vein",
-  s: "leaf",
-});
+// L'icône de chaque saison, en currentColor. Le CSS n'affiche que celle de
+// html[data-season].
+const seasonIcons = [
+  {
+    season: "autumn",
+    rects: spriteRects(LEAF_SPRITES.maple, { a: "leaf", b: "vein", s: "leaf" }),
+  },
+  { season: "winter", rects: spriteRects(SNOWFLAKE_ICON, { f: "flake" }) },
+];
 
 const navItems = [
   { key: "fiches", label: "Fiches techniques", href: "/fiches" },
@@ -43,21 +47,28 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
         type="button"
         data-season-toggle
         aria-pressed="false"
-        aria-label="Thème d'automne"
+        aria-label="Thème de saison"
       >
-        <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
-          {
-            mapleIcon.map((rect) => (
-              <rect
-                x={rect.x}
-                y={rect.y}
-                width={rect.width}
-                height="1"
-                class={rect.className}
-              />
-            ))
-          }
-        </svg>
+        {
+          seasonIcons.map(({ season, rects }) => (
+            <svg
+              class={`icon-${season}`}
+              viewBox="0 0 9 9"
+              shape-rendering="crispEdges"
+              aria-hidden="true"
+            >
+              {rects.map((rect) => (
+                <rect
+                  x={rect.x}
+                  y={rect.y}
+                  width={rect.width}
+                  height="1"
+                  class={rect.className}
+                />
+              ))}
+            </svg>
+          ))
+        }
       </button>
 
       <button class="theme-btn" type="button" aria-label="Changer le thème">
@@ -246,25 +257,28 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
             type="button"
             data-season-toggle
             aria-pressed="false"
-            aria-label="Thème d'automne"
+            aria-label="Thème de saison"
           >
-            <svg
-              viewBox="0 0 9 9"
-              shape-rendering="crispEdges"
-              aria-hidden="true"
-            >
-              {
-                mapleIcon.map((rect) => (
-                  <rect
-                    x={rect.x}
-                    y={rect.y}
-                    width={rect.width}
-                    height="1"
-                    class={rect.className}
-                  />
-                ))
-              }
-            </svg>
+            {
+              seasonIcons.map(({ season, rects }) => (
+                <svg
+                  class={`icon-${season}`}
+                  viewBox="0 0 9 9"
+                  shape-rendering="crispEdges"
+                  aria-hidden="true"
+                >
+                  {rects.map((rect) => (
+                    <rect
+                      x={rect.x}
+                      y={rect.y}
+                      width={rect.width}
+                      height="1"
+                      class={rect.className}
+                    />
+                  ))}
+                </svg>
+              ))
+            }
           </button>
         </div>
 
@@ -420,7 +434,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
     width: 20px;
   }
 
-  /* Le bouton d'automne n'existe que pendant la saison */
+  /* Le bouton de saison n'existe que pendant une saison */
   .season-btn,
   .hd-ov-themes .season-toggle {
     display: none;
@@ -443,6 +457,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
   .season-toggle svg {
     height: 18px;
     width: 18px;
+  }
+
+  :global(html:not([data-season="autumn"])) .icon-autumn,
+  :global(html:not([data-season="winter"])) .icon-winter {
+    display: none;
   }
 
   .season-btn rect,
@@ -860,7 +879,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
   const $body = document.body as HTMLBodyElement;
 
   const $themeBtn = document.querySelector(".theme-btn") as HTMLElement;
-  // [data-theme] : la feuille d'automne vit dans le même groupe, mais elle a
+  // [data-theme] : le bouton de saison vit dans le même groupe, mais il a
   // son propre état (cf. syncSeasonButtons) que syncThemeButtons écraserait.
   const $themeButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>(
@@ -907,28 +926,29 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
 
   syncThemeButtons(currentTheme());
 
-  // Thème d'automne : une saison posée par-dessus clair ou sombre. Le couper
-  // vaut pour l'année en cours (cf. le script inline de BaseLayout).
+  // Une saison posée par-dessus clair ou sombre. La couper vaut pour cette
+  // saison et cette année (cf. le script inline de BaseLayout, qui pose
+  // data-season et data-season-off).
+  const { season, seasonOff } = document.documentElement.dataset;
+  const seasonClass = `season-${season}`;
   const $seasonButtons = Array.from(
     document.querySelectorAll<HTMLButtonElement>("[data-season-toggle]"),
   );
 
   function syncSeasonButtons() {
-    const isAutumn =
-      document.documentElement.classList.contains("season-autumn");
+    const isOn = document.documentElement.classList.contains(seasonClass);
     $seasonButtons.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(isAutumn));
+      btn.setAttribute("aria-pressed", String(isOn));
     });
   }
 
   $seasonButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const isAutumn =
-        document.documentElement.classList.toggle("season-autumn");
-      if (isAutumn) {
+      const isOn = document.documentElement.classList.toggle(seasonClass);
+      if (isOn) {
         localStorage.removeItem("season");
-      } else {
-        localStorage.setItem("season", `classic-${new Date().getFullYear()}`);
+      } else if (seasonOff) {
+        localStorage.setItem("season", seasonOff);
       }
       syncSeasonButtons();
     });
