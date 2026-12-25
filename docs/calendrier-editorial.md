@@ -98,7 +98,7 @@ en production ».
 | 28/09/2026 | Fiche   | Comment déployer un conteneur Docker dans le cloud ?        | prêt     |
 | 19/10/2026 | Fiche   | Comment déployer un conteneur Docker sur Scaleway ?         | prêt     |
 | 26/10/2026 | Article | Le cloud public coûte-t-il vraiment moins cher ?            | prêt     |
-| 28/10/2026 | Article | Cloud souverain : de quoi parle-t-on vraiment ?             | prêt     |
+| 25/12/2026 | Article | Cloud souverain : de quoi parle-t-on vraiment ?             | **DONE** |
 
 Les quatre brouillons restants sont écrits et vivent dans `src/pages/drafts/`
 (`deployer-conteneur-docker-dans-le-cloud`,
@@ -338,7 +338,7 @@ novembre.
 | 19/10/2026 | `deployer-conteneur-docker-sur-scaleway`        | cloud   | dérouler les commandes contre l'API d'abord                |
 | 21/10/2026 | `difference-docker-swarm-kubernetes`            | docker  | suite de la fiche Podman                                   |
 | 26/10/2026 | `le-cloud-est-il-vraiment-moins-cher`           | cloud   |                                                            |
-| 28/10/2026 | `cloud-souverain`                               | cloud   | ferme le cluster                                           |
+| 25/12/2026 | `cloud-souverain`                               | cloud   | **DONE**, ferme le cluster                                 |
 | 04/11/2026 | Atelier — comment fonctionne Le Récap ?         | atelier | à écrire ; déjà listé en article bonus, aucune recherche   |
 | 11/11/2026 | Fiche — lancer ses tests dans un pipeline       | CI/CD   | à écrire ; le cas d'usage le plus courant, zéro couverture |
 | 18/11/2026 | Atelier — le système de news automatisé         | atelier | à écrire ; déjà listé en article bonus                     |

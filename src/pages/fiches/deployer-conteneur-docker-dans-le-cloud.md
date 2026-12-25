@@ -336,7 +336,7 @@ quoi ressemble chacune une fois qu'elle porte un nom.
 Après quoi on quittera la technique pour les deux questions qu'on se pose juste
 avant de signer :
 [est-ce que le cloud coûte vraiment moins cher](/articles/le-cloud-est-il-vraiment-moins-cher)
-et [ce que veut dire « souverain »](/drafts/cloud-souverain). Restez dans le
+et [ce que veut dire « souverain »](/articles/cloud-souverain). Restez dans le
 coin 😉.
 
 D'ici là, je vous invite :

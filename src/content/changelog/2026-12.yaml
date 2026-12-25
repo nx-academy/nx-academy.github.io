@@ -2,6 +2,9 @@ month: Décembre
 year: 2026
 order: 12
 tasks:
+  - kind: done
+    content: |-
+      Sortie d'un nouvel article <a href="/articles/cloud-souverain" target="_blank">sur le Cloud souverain</a> : trois questions qui se cachent derrière un seul mot.
   - kind: fix
     content: |-
       Grand ménage dans les liens : une quinzaine de liens morts réparés dans les fiches, un article et le changelog.
