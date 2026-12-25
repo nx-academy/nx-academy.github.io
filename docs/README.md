@@ -35,6 +35,7 @@ qu'il décrit un mécanisme en place.
 | -------------------------------------------------------------- | --------- | ---------------------------------------------------------------------- |
 | [changelog-data-collection.md](./changelog-data-collection.md) | référence | Comment marche le changelog en YAML, et comment ajouter un mois.       |
 | [theme-automne.md](./theme-automne.md)                         | référence | Le thème d'automne : calendrier, saison qui avance, pixel art, pièges. |
+| [publication-automatique.md](./publication-automatique.md)     | cadrage   | Le robot qui ouvre une PR quand un brouillon prêt arrive à sa date.    |
 
 ## Ce qui n'est pas ici
 

@@ -101,6 +101,13 @@ juste :
 L'index n'existe qu'après `astro build` : la vérification se fait en
 `npm run preview`.
 
+### La publication automatique
+
+Cadrage : [`publication-automatique.md`](./publication-automatique.md).
+
+Un robot ouvre une PR quand un brouillon marqué prêt arrive à sa date. Décidé le
+25 décembre 2026 : PR d'abord, commit direct sur `main` peut-être plus tard.
+
 ---
 
 ## En réflexion
