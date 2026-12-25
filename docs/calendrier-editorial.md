@@ -98,7 +98,7 @@ en production ».
 | 28/09/2026 | Fiche   | Comment déployer un conteneur Docker dans le cloud ?        | prêt     |
 | 19/10/2026 | Fiche   | Comment déployer un conteneur Docker sur Scaleway ?         | prêt     |
 | 26/10/2026 | Article | Le cloud public coûte-t-il vraiment moins cher ?            | prêt     |
-| 28/10/2026 | Article | Cloud souverain : de quoi parle-t-on vraiment ?             | prêt     |
+| 25/12/2026 | Article | Cloud souverain : de quoi parle-t-on vraiment ?             | **DONE** |
 
 Les quatre brouillons restants sont écrits et vivent dans `src/pages/drafts/`
 (`deployer-conteneur-docker-dans-le-cloud`,
