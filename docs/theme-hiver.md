@@ -70,6 +70,34 @@ de `snowDepth`.
 - Tous les textes passent le niveau AA, en clair comme en sombre, à Noël comme
   en janvier. Le plus faible est à 5,2.
 
+## Voir une saison à l'avance
+
+Le décor dépend de la date à deux moments, il faut donc la simuler deux fois.
+
+**Au build**, avec un petit module, à garder hors du dépôt, qui fige
+`new Date()` :
+
+```js
+// fakedate.mjs
+const RealDate = Date;
+const fake = new RealDate(process.env.FAKE_DATE).getTime();
+globalThis.Date = class extends RealDate {
+  constructor(...args) {
+    super(...(args.length ? args : [fake]));
+  }
+};
+```
+
+```bash
+FAKE_DATE=2027-02-05T12:00:00 \
+NODE_OPTIONS="--import=file:///chemin/vers/fakedate.mjs" \
+npx astro build --outDir /chemin/vers/un/dossier/temporaire
+```
+
+**Dans le navigateur**, le script inline lit la vraie date. Il faut la remplacer
+avant le chargement de la page, ou poser les classes à la main sur `<html>` :
+`season-winter`, et `is-christmas` pour Noël.
+
 ## Pièges connus
 
 - **La guirlande tient dans la marge basse du header** (24 px). Plus haute, elle

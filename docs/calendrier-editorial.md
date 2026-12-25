@@ -28,16 +28,16 @@
 
 ## Fiches techniques prévues
 
-| Mois      | Sujet de la fiche technique                               | status                         |
-| --------- | --------------------------------------------------------- | ------------------------------ |
-| Mai       | Comment (bien) utiliser les volumes Docker ?              | **DONE**                       |
-| Juin      | Qu'est-ce qu'un registry Docker ?                         | **DONE**                       |
-| Juillet   | Comment optimiser son image Docker ?                      | **DONE**                       |
-| Août      | Comment faire un multi stagging ?                         | **DONE**                       |
-| Septembre | Quand et comment déclencher un workflow GitHub Actions ?  | **DONE**                       |
-| Octobre   | Qu'est-ce qu'un artefact dans GitHub Actions ?            | **DONE**                       |
-| Novembre  | Comment déployer une image Docker depuis GitHub Actions ? | **DONE**                       |
-| Décembre  | Comment optimiser vos workflows GitHub Actions ?          | brouillon, prévu le 09/09/2026 |
+| Mois      | Sujet de la fiche technique                               | status   |
+| --------- | --------------------------------------------------------- | -------- |
+| Mai       | Comment (bien) utiliser les volumes Docker ?              | **DONE** |
+| Juin      | Qu'est-ce qu'un registry Docker ?                         | **DONE** |
+| Juillet   | Comment optimiser son image Docker ?                      | **DONE** |
+| Août      | Comment faire un multi stagging ?                         | **DONE** |
+| Septembre | Quand et comment déclencher un workflow GitHub Actions ?  | **DONE** |
+| Octobre   | Qu'est-ce qu'un artefact dans GitHub Actions ?            | **DONE** |
+| Novembre  | Comment déployer une image Docker depuis GitHub Actions ? | **DONE** |
+| Décembre  | Comment optimiser vos workflows GitHub Actions ?          | **DONE** |
 
 **Idées de fiches techniques complémentaires** :
 
@@ -95,21 +95,18 @@ en production ».
 | 05/08/2026 | Fiche   | Qu'est-ce que le cloud public ? (pilier)                    | **DONE** |
 | 12/08/2026 | Fiche   | Cloud public, privé, hybride : quelles différences ?        | **DONE** |
 | 02/09/2026 | Fiche   | IaaS, PaaS, SaaS : quelles différences et comment choisir ? | **DONE** |
-| 28/09/2026 | Fiche   | Comment déployer un conteneur Docker dans le cloud ?        | prêt     |
-| 19/10/2026 | Fiche   | Comment déployer un conteneur Docker sur Scaleway ?         | prêt     |
-| 26/10/2026 | Article | Le cloud public coûte-t-il vraiment moins cher ?            | prêt     |
+| 27/09/2026 | Fiche   | Comment déployer un conteneur Docker dans le cloud ?        | **DONE** |
+| 26/10/2026 | Fiche   | Comment déployer un conteneur Docker sur Scaleway ?         | **DONE** |
+| 30/10/2026 | Article | Le cloud public coûte-t-il vraiment moins cher ?            | **DONE** |
 | 25/12/2026 | Article | Cloud souverain : de quoi parle-t-on vraiment ?             | **DONE** |
 
-Les quatre brouillons restants sont écrits et vivent dans `src/pages/drafts/`
-(`deployer-conteneur-docker-dans-le-cloud`,
-`deployer-conteneur-docker-sur-scaleway`, `le-cloud-est-il-vraiment-moins-cher`,
-`cloud-souverain`). Leurs visuels sont arrivés le 24/09/2026. La fiche de mise
-en pratique est cadrée dans
-[cluster-cloud-pratique.md](./cluster-cloud-pratique.md), et ses commandes n'ont
-pas encore été exécutées contre une vraie API. Publier = déplacer le fichier
-vers `src/pages/fiches/` ou `src/pages/articles/`, ajuster `publishedDate` et
-basculer les liens `/drafts/` : la checklist par contenu est dans
-[cluster-cloud-public.md](./cluster-cloud-public.md).
+**Cluster terminé le 25 décembre 2026**, avec la sortie de `cloud-souverain`. Le
+cadrage de la fiche de mise en pratique reste dans
+[cluster-cloud-pratique.md](./cluster-cloud-pratique.md).
+
+**À confirmer :** en septembre, les commandes de la fiche Scaleway n'avaient pas
+encore été exécutées contre une vraie API. Rien dans le dépôt ne dit si ça a été
+fait avant sa publication.
 
 ## Série Game dev — PICO-8
 
@@ -122,14 +119,11 @@ publications prévues, pas à leur place). Rayon `gamedev` sur `/fiches/`.
 | Comment prendre en main PICO-8 ?        | Fiche   | **DONE** (juin 2026)              |
 | PICO-8 ou Pygame ?                      | Article | **DONE** (juillet 2026)           |
 | Créer un premier jeu simple avec PICO-8 | Fiche   | **DONE** (août 2026)              |
-| Les 10 jeux PICO-8 les plus connus      | Article | brouillon — visuel manquant       |
+| Les 10 jeux PICO-8 les plus connus      | Article | **DONE** (septembre 2026)         |
 | Cours « créer un jeu avec PICO-8 »      | Cours   | promis au manifeste, non planifié |
 
-Deux points à trancher :
+Un point à trancher :
 
-- le brouillon `src/pages/drafts/top-10-jeux-pico-8.md` est rédigé, il n'attend
-  que son visuel de une (`raw/articles/top-10-jeux-pico-8.png`), un
-  `serie: gamedev` et une date ;
 - `src/pages/manifeste.astro` annonce « un cours de création de jeux vidéo avec
   PICO-8 ». Cet engagement n'apparaît nulle part ailleurs : soit on le planifie,
   soit on le retire du manifeste.
@@ -183,6 +177,11 @@ qui est aussi la bonne répartition de charge : l'atelier est léger à produire
 un cluster de fiches ne l'est pas.
 
 ## Décembre 2026 — ralentissement assumé
+
+> **Constat du 25 décembre 2026.** La pause a commencé début novembre : rien
+> n'est sorti entre le 30/10 et le 25/12. Les dates de novembre et décembre, ici
+> comme dans le cluster IA, sont donc dépassées. Elles seront refixées quand
+> Thomas aura réécrit les contenus IA, dans son dépôt de rédaction.
 
 Après le 07/12, le planning est vide et **c'est un choix**, pas un oubli. Il y a
 le cours « mise en production », le Récap de décembre, les fêtes, et le bilan
@@ -326,23 +325,23 @@ novembre.
 > créneau ; les quatre contenus à écrire passent sur les mercredis de novembre,
 > libres, puisque le cluster IA garde ses lundis.
 
-| Date       | Contenu                                         | Cluster | Status / pourquoi à cette place                            |
-| ---------- | ----------------------------------------------- | ------- | ---------------------------------------------------------- |
-| 07/09/2026 | `github-actions-vs-gitlab-ci`                   | CI/CD   | **DONE**                                                   |
-| 09/09/2026 | `optimiser-workflows-github-actions`            | CI/CD   | **DONE**                                                   |
-| 14/09/2026 | `premier-jeu-simple-pico-8`                     | gamedev | **DONE**                                                   |
-| 15/09/2026 | `l-atelier-presentation`                        | atelier | **DONE**                                                   |
-| 21/09/2026 | `top-10-jeux-pico-8`                            | gamedev | **DONE**                                                   |
-| 28/09/2026 | `deployer-conteneur-docker-dans-le-cloud`       | cloud   | ferme le dernier lien `/drafts/` de `iaas-paas-saas`       |
-| 16/10/2026 | `difference-docker-podman`                      | docker  | remplace la fiche AWS, retirée le 24/09                    |
-| 19/10/2026 | `deployer-conteneur-docker-sur-scaleway`        | cloud   | dérouler les commandes contre l'API d'abord                |
-| 21/10/2026 | `difference-docker-swarm-kubernetes`            | docker  | suite de la fiche Podman                                   |
-| 26/10/2026 | `le-cloud-est-il-vraiment-moins-cher`           | cloud   |                                                            |
-| 25/12/2026 | `cloud-souverain`                               | cloud   | **DONE**, ferme le cluster                                 |
-| 04/11/2026 | Atelier — comment fonctionne Le Récap ?         | atelier | à écrire ; déjà listé en article bonus, aucune recherche   |
-| 11/11/2026 | Fiche — lancer ses tests dans un pipeline       | CI/CD   | à écrire ; le cas d'usage le plus courant, zéro couverture |
-| 18/11/2026 | Atelier — le système de news automatisé         | atelier | à écrire ; déjà listé en article bonus                     |
-| 25/11/2026 | Fiche — pourquoi mon conteneur ne démarre pas ? | docker  | à écrire ; pilier du mini-cluster débogage, voir plus bas  |
+| Date       | Contenu                                         | Cluster | Status / pourquoi à cette place                                |
+| ---------- | ----------------------------------------------- | ------- | -------------------------------------------------------------- |
+| 07/09/2026 | `github-actions-vs-gitlab-ci`                   | CI/CD   | **DONE**                                                       |
+| 09/09/2026 | `optimiser-workflows-github-actions`            | CI/CD   | **DONE**                                                       |
+| 14/09/2026 | `premier-jeu-simple-pico-8`                     | gamedev | **DONE**                                                       |
+| 15/09/2026 | `l-atelier-presentation`                        | atelier | **DONE**                                                       |
+| 21/09/2026 | `top-10-jeux-pico-8`                            | gamedev | **DONE**                                                       |
+| 27/09/2026 | `deployer-conteneur-docker-dans-le-cloud`       | cloud   | **DONE**, ferme le dernier lien `/drafts/` de `iaas-paas-saas` |
+| 23/10/2026 | `difference-docker-podman`                      | docker  | **DONE**, remplace la fiche AWS, retirée le 24/09              |
+| 26/10/2026 | `deployer-conteneur-docker-sur-scaleway`        | cloud   | **DONE**                                                       |
+| 28/10/2026 | `difference-docker-swarm-kubernetes`            | docker  | **DONE**, suite de la fiche Podman                             |
+| 30/10/2026 | `le-cloud-est-il-vraiment-moins-cher`           | cloud   | **DONE**                                                       |
+| 25/12/2026 | `cloud-souverain`                               | cloud   | **DONE**, ferme le cluster                                     |
+| 04/11/2026 | Atelier — comment fonctionne Le Récap ?         | atelier | à écrire ; déjà listé en article bonus, aucune recherche       |
+| 11/11/2026 | Fiche — lancer ses tests dans un pipeline       | CI/CD   | à écrire ; le cas d'usage le plus courant, zéro couverture     |
+| 18/11/2026 | Atelier — le système de news automatisé         | atelier | à écrire ; déjà listé en article bonus                         |
+| 25/11/2026 | Fiche — pourquoi mon conteneur ne démarre pas ? | docker  | à écrire ; pilier du mini-cluster débogage, voir plus bas      |
 
 Les dates sont reportées dans le `publishedDate` de chaque brouillon. Le jour de
 la publication, il reste à déplacer le fichier, basculer les liens `/drafts/`

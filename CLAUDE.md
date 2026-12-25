@@ -35,6 +35,8 @@ Quelques précisions utiles :
   de `src/lib/db/fixtures.ts`** : `npm run dev` et `npm run check` restent
   utilisables hors ligne. Si un build distant échoue faute de secrets, le
   signaler plutôt que de contourner.
+- **Sous Windows, si Vitest affiche « no tests »**, le terminal est ouvert sur
+  `c:` en minuscule. Refaire un `cd` vers `C:/…` en majuscule suffit.
 - Pas d'ESLint dans ce projet. **Prettier est la seule autorité de formatage**,
   et il est bloquant en CI — y compris sur les fichiers `.md`. Config dans
   `.prettierrc` : `printWidth: 80`, `proseWrap: "always"`.
