@@ -4,6 +4,9 @@ order: 12
 tasks:
   - kind: done
     content: |-
+      Mon <a href="/articles/review-nx-2026" target="_blank">bilan 2026</a> est en ligne : ce que j'ai sorti, ce qui a coincé et ce que j'ai fait en dehors de NX. Et oui, j'y parle aussi des projets qui ne sont pas sortis.
+  - kind: done
+    content: |-
       NX passe en mode hiver jusqu'au 19 mars : de la neige sur les branches, des flocons et un renard qui dort près du footer. Et jusqu'au 31 décembre, il a même sorti le bonnet, le sapin et la guirlande.
   - kind: done
     content: |-
