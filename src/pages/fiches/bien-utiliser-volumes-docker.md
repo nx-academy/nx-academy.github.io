@@ -49,17 +49,18 @@ Pour faire simple, on les utilise pour deux raisons :
 
 - La persistance des données. C’est le cas typique d’une base de données MySQL
   ou PostgreSQL : vous lancez un conteneur, vous y stockez des données, vous le
-  redémarrez et tout a disparu. Sans volume, un conteneur Docker n’a pas de
-  mémoire durable. Il est fait pour être éphémère. En utilisant un volume, on
-  sauvegarde les données à l’extérieur du conteneur et on les retrouve intactes
-  au redémarrage.
+  supprimez pour le recréer et tout a disparu. Sans volume, un conteneur Docker
+  n’a pas de mémoire durable. Il est fait pour être éphémère. En utilisant un
+  volume, on sauvegarde les données à l’extérieur du conteneur et on les
+  retrouve intactes dans le nouveau conteneur.
 - Le partage de fichiers entre l’hôte et le conteneur. Imaginez que vous
   développiez un serveur Express en Node.js et vous souhaitiez que votre
   conteneur “voie” en temps réel les fichiers que vous modifiez. C’est là
   qu’intervient le montage de dossier : vous connectez un dossier local (celui
   de votre projet, par exemple) à un dossier dans le conteneur. **Résultat :
   chaque changement est automatiquement pris en compte**. Si vous ne faites pas
-  ça, vous êtes obligé de redémarrer le conteneur à chaque fois.
+  ça, vous êtes obligé de reconstruire l’image et de recréer le conteneur à
+  chaque fois.
 
 <br>
 
@@ -135,7 +136,7 @@ services:
     environment:
       POSTGRES_PASSWORD: exemple
     volumes:
-      - pg_data:/var/lib/postgresql/data
+      - pg_data:/var/lib/postgresql
 
 volumes:
   pg_data:
@@ -146,10 +147,11 @@ volumes:
 Décryptage :
 
 - `pg_data` est le nom du volume qu'on crée ;
-- `/var/lib/postgresql/data` est le chemin dans le conteneur où PostgreSQL
-  stocke ses données ;
-- La clé `volumes`, tout en bas, permet de définir explicitement le volume, mais
-  si on l’omet, Docker le crée quand même automatiquement. (Pratique, non ?)
+- `/var/lib/postgresql` est le chemin dans le conteneur où PostgreSQL stocke ses
+  données depuis la version 18. Avec une version plus ancienne, utilisez
+  `/var/lib/postgresql/data` ;
+- la clé `volumes`, tout en bas, permet de déclarer le volume. Elle est
+  obligatoire : si on l’omet, Docker Compose refuse de démarrer.
 
 ## Astuce bonus – Montez un volume en lecture seule
 

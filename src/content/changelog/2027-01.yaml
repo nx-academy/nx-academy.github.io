@@ -1,0 +1,7 @@
+month: Janvier
+year: 2027
+order: 1
+tasks:
+  - kind: fix
+    content: |-
+      J'ai corrigé quatre erreurs dans <a href="/fiches/bien-utiliser-volumes-docker" target="_blank">la fiche sur les volumes Docker</a>. L'exemple avec PostgreSQL ne démarrait plus depuis la version 18. C'est Reviewer, l'agent que je développe pour relire mes fiches, qui m'a mis sur la piste.
